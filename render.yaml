@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: career-guidance-backend
+    env: python
+    buildCommand: |
+      pip install -r requirements.txt
+      python manage.py collectstatic --noinput
+      python manage.py migrate
+    startCommand: gunicorn careerguide.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"
+      # Add SECRET_KEY and OPENAI_API_KEY in the Render dashboard (do not commit secrets).
